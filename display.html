@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Display Functions Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }
+    button { margin: 5px 5px 5px 0; padding: 8px 14px; cursor: pointer; }
+    #outputBox { border: 1px solid #333; padding: 15px; margin-top: 15px; width: 350px; background: #f9f9f9; }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Output Methods Practice</h2>
+
+  <!-- Output area for innerHTML and innerText -->
+  <div id="outputBox">Output will appear here...</div>
+
+  <br>
+
+  <!-- Buttons to test each method -->
+  <button onclick="useInnerHTML()">1. innerHTML</button>
+  <button onclick="useInnerText()">2. innerText</button>
+  <button onclick="useConsole()">3. console.log()</button>
+  <button onclick="useAlert()">4. alert()</button>
+  <button onclick="useConfirm()">5. confirm()</button>
+  <button onclick="usePrint()">6. window.print()</button>
+  <button onclick="useDocWrite()">7. document.write()</button>
+
+  <script>
+    // 1. innerHTML (Renders HTML tags inside the element)
+    function useInnerHTML() {
+      document.getElementById("outputBox").innerHTML = "<b>Bold Text</b> using <i>innerHTML</i>!";
+    }
+
+    // 2. innerText (Shows plain text only; ignores HTML formatting)
+    function useInnerText() {
+      document.getElementById("outputBox").innerText = "<b>Plain Text</b> using innerText!";
+    }
+
+    // 3. console.log() (Press F12 -> Console tab to see this)
+    function useConsole() {
+      console.log("Hello! This message is inside the browser console.");
+      alert("Check the Console tab (Press F12) to see the output!");
+    }
+
+    // 4. alert() (Opens a pop-up message box)
+    function useAlert() {
+      alert("This is an alert() pop-up message!");
+    }
+
+    // 5. confirm() (Opens a Yes/No confirmation box)
+    function useConfirm() {
+      let answer = confirm("Do you want to continue?");
+      document.getElementById("outputBox").innerText = "You clicked: " + answer;
+    }
+
+    // 6. window.print() (Opens the browser's print screen)
+    function usePrint() {
+      window.print();
+    }
+
+    // 7. document.write() (Replaces the whole page if clicked after page load)
+    function useDocWrite() {
+      document.write("<h2>document.write() replaced the entire page! Refresh to go back.</h2>");
+    }
+  </script>
+
+</body>
+</html>
