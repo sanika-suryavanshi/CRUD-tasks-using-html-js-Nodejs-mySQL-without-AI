@@ -14,6 +14,10 @@ app.get("/script.js", (req, res) => {
     res.sendFile(path.join(__dirname, "script.js"));
 });
 
+app.get("/user.html", (req, res) => {
+    res.sendFile(path.join(__dirname, "user.html"));
+});
+
 const db = mysql.createConnection({
     host: "localhost",
     user: "root",
@@ -49,6 +53,19 @@ app.post("/register", (req, res) => {
             message: "User registered successfully",
             insertId: result.insertId
         });
+    });
+});
+
+app.get("/users", (req, res) => {
+    const selectSql = "SELECT id, firstName, lastName, emailId FROM users";
+
+    db.query(selectSql, (error, users) => {
+        if (error) {
+            console.error("Database retrieve error:", error);
+            return res.status(500).json({ message: "Database error" });
+        }
+
+        return res.status(200).json(users);
     });
 });
 

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Users</title>
+</head>
+<body>
+    <h1>Registered Users</h1>
+
+    <nav>
+        <a href="index.html">Register a user</a>
+    </nav>
+
+    <p id="status">Loading users...</p>
+
+    <table border="1" id="usersTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody id="usersBody"></tbody>
+    </table>
+
+    <script>
+        async function retrieveUsers() {
+            const status = document.getElementById("status");
+            const usersBody = document.getElementById("usersBody");
+
+            try {
+                const response = await fetch("http://localhost:3000/users", {
+                    method: "GET"
+                });
+
+                const contentType = response.headers.get("content-type") || "";
+                if (!contentType.includes("application/json")) {
+                    throw new Error(`Server returned ${response.status}; restart the server and try again.`);
+                }
+
+                const users = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(users.message || "Could not retrieve users");
+                }
+
+                usersBody.innerHTML = "";
+
+                if (users.length === 0) {
+                    status.textContent = "No registered users found.";
+                    return;
+                }
+
+                users.forEach((user) => {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.firstName}</td>
+                        <td>${user.lastName}</td>
+                        <td>${user.emailId}</td>
+                    `;
+                    usersBody.appendChild(row);
+                });
+
+                status.textContent = `Retrieved ${users.length} user(s).`;
+            } catch (error) {
+                status.textContent = error.message;
+                console.error("Retrieve error:", error);
+            }
+        }
+
+        retrieveUsers();
+    </script>
+</body>
+</html>
