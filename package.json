@@ -1,17 +1,24 @@
 {
-  "name": "crud-tasks-using-html-js-nodejs-mysql-without-ai",
+  "name": "crud-tasks-using-html-js-nodejs-mysql",
   "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "description": "Responsive HTML, JavaScript, Node.js, and MySQL CRUD application",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sanika-suryavanshi/CRUD-tasks-using-html-js-Nodejs-mySQL-without-AI.git"
   },
-  "keywords": [],
+  "keywords": [
+    "html",
+    "javascript",
+    "nodejs",
+    "express",
+    "mysql",
+    "crud"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",

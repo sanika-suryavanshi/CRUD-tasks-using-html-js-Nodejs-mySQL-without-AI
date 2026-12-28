@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern and responsive website built with HTML, CSS, and JavaScript.">
+    <title>Nova Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a class="brand" href="#">Nova<span>Studio</span></a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <p class="eyebrow">Creative digital studio</p>
+                    <h1>Ideas that turn into <span>impact.</span></h1>
+                    <p class="hero-description">We design clean, thoughtful digital experiences that help brands connect with people and grow with confidence.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#contact">Start a project</a>
+                        <a class="button button-secondary" href="#features">Explore work</a>
+                    </div>
+                </div>
+                <div class="hero-card" aria-label="Project summary">
+                    <div class="orb orb-one"></div>
+                    <div class="orb orb-two"></div>
+                    <div class="card-content">
+                        <p>Projects delivered</p>
+                        <strong>120+</strong>
+                        <div class="progress-track"><div class="progress-bar"></div></div>
+                        <small>Client satisfaction · 98%</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features container" id="features">
+            <div class="section-heading">
+                <p class="eyebrow">What we do</p>
+                <h2>Everything you need to stand out.</h2>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-number">01</span>
+                    <h3>Brand Strategy</h3>
+                    <p>Clear positioning and visual direction built around what makes your business unique.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-number">02</span>
+                    <h3>Web Design</h3>
+                    <p>Modern, accessible interfaces designed to look excellent on every screen.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-number">03</span>
+                    <h3>Development</h3>
+                    <p>Fast, reliable websites created with clean code and an exceptional user experience.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container about-grid">
+                <div>
+                    <p class="eyebrow">Our approach</p>
+                    <h2>Simple ideas, carefully executed.</h2>
+                </div>
+                <p>We combine strategy, creativity, and technology to build meaningful digital products. Every project starts with listening and ends with a result designed to perform.</p>
+            </div>
+        </section>
+
+        <section class="contact container" id="contact">
+            <div>
+                <p class="eyebrow">Let's work together</p>
+                <h2>Have a project in mind?</h2>
+            </div>
+            <a class="button button-primary" href="mailto:hello@example.com">hello@example.com</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <a class="brand" href="#">Nova<span>Studio</span></a>
+            <p>© <span id="year"></span> Nova Studio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
