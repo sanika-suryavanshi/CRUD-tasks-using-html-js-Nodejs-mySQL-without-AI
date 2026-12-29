@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="User management CRUD application">
+  <title>UserHub · User Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#register" aria-label="UserHub home">
+        <span class="brand-mark">U</span>
+        <span>UserHub</span>
+      </a>
+
+      <nav class="side-nav" aria-label="Primary navigation">
+        <button class="nav-item active" type="button" data-view="register">
+          <span class="nav-icon">＋</span> Register user
+        </button>
+        <button class="nav-item" type="button" data-view="users">
+          <span class="nav-icon">≡</span> Manage users
+        </button>
+      </nav>
+
+      <div class="server-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="serverStatusText">Checking server...</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu">☰</button>
+        <div>
+          <p class="breadcrumb">Dashboard / <span id="breadcrumbLabel">Register</span></p>
+          <h1 id="pageTitle">Register new user</h1>
+        </div>
+      </header>
+
+      <section class="view active" id="registerView">
+        <div class="content-grid">
+          <article class="card form-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">New account</p>
+                <h2>User details</h2>
+              </div>
+              <span class="step-badge">01</span>
+            </div>
+
+            <form id="registerForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="firstName">First name</label>
+                  <input type="text" id="firstName" name="firstName" placeholder="Jane" autocomplete="given-name" maxlength="50">
+                  <span class="field-error" id="firstNameError"></span>
+                </div>
+                <div class="field">
+                  <label for="lastName">Last name</label>
+                  <input type="text" id="lastName" name="lastName" placeholder="Smith" autocomplete="family-name" maxlength="50">
+                  <span class="field-error" id="lastNameError"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="emailId">Email address</label>
+                <input type="email" id="emailId" name="emailId" placeholder="jane@example.com" autocomplete="email" maxlength="120">
+                <span class="field-error" id="emailIdError"></span>
+              </div>
+
+              <div class="field">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                  <input type="password" id="password" name="password" placeholder="Minimum 8 characters" autocomplete="new-password" maxlength="72">
+                  <button class="password-toggle" type="button" data-target="password" aria-label="Show password">Show</button>
+                </div>
+                <span class="field-hint">Use uppercase, lowercase, and a number.</span>
+                <span class="field-error" id="passwordError"></span>
+              </div>
+
+              <button class="primary-button" id="registerButton" type="submit">
+                <span>Create account</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+          </article>
+
+          <aside class="info-card">
+            <p class="eyebrow light">Secure workspace</p>
+            <h2>One profile.<br>Every operation.</h2>
+            <p>Create, review, update, and remove accounts from this single workspace. All changes are saved directly to MySQL.</p>
+            <div class="metric">
+              <strong id="quickUserCount">0</strong>
+              <span>registered users</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="usersView">
+        <article class="card table-card">
+          <div class="table-toolbar">
+            <div>
+              <p class="eyebrow">Directory</p>
+              <h2>Registered users</h2>
+            </div>
+            <button class="secondary-button" id="refreshUsers" type="button">↻ Refresh</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody">
+                <tr><td colspan="4" class="empty-cell">Loading users...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="editModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">Update account</p>
+          <h2 id="editTitle">Edit user</h2>
+        </div>
+        <button class="icon-button" id="closeEditModal" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="editForm" novalidate>
+        <input type="hidden" id="editUserId">
+        <div class="form-row">
+          <div class="field">
+            <label for="editFirstName">First name</label>
+            <input type="text" id="editFirstName" maxlength="50">
+            <span class="field-error" id="editFirstNameError"></span>
+          </div>
+          <div class="field">
+            <label for="editLastName">Last name</label>
+            <input type="text" id="editLastName" maxlength="50">
+            <span class="field-error" id="editLastNameError"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="editEmailId">Email address</label>
+          <input type="email" id="editEmailId" maxlength="120">
+          <span class="field-error" id="editEmailIdError"></span>
+        </div>
+        <div class="field">
+          <label for="editPassword">New password <span>(optional)</span></label>
+          <input type="password" id="editPassword" maxlength="72" placeholder="Leave blank to keep current password">
+          <span class="field-error" id="editPasswordError"></span>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary-button" id="cancelEdit" type="button">Cancel</button>
+          <button class="primary-button compact" id="updateButton" type="submit">Save changes</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="deleteModal" aria-hidden="true">
+    <section class="modal delete-modal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <div class="delete-icon">!</div>
+      <h2 id="deleteTitle">Delete this user?</h2>
+      <p id="deleteMessage">This action cannot be undone.</p>
+      <div class="modal-actions centered">
+        <button class="secondary-button" id="cancelDelete" type="button">Cancel</button>
+        <button class="danger-button" id="confirmDelete" type="button">Delete user</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" id="toastIcon">✓</span>
+    <span id="toastMessage"></span>
+  </div>
+</body>
+</html>
